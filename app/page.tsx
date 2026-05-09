@@ -4,7 +4,6 @@ import Logos from "@/components/logos";
 import Features from "@/components/features";
 import Dashboard from "@/components/dashboard";
 import Stats from "@/components/stats";
-import Pricing from "@/components/pricing";
 import Testimonials from "@/components/testimonials";
 import FAQ from "@/components/faq";
 import CTA from "@/components/cta";
@@ -19,7 +18,6 @@ export default function Home() {
       <Features />
       <Dashboard />
       <Stats />
-      <Pricing />
       <Testimonials />
       <FAQ />
       <CTA />

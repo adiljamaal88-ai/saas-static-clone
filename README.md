@@ -20,6 +20,38 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Email Configuration
+
+The demo booking form sends email notifications using Gmail SMTP. To set this up:
+
+1. **Create Gmail App Password**:
+   - Go to https://myaccount.google.com/security
+   - Enable 2-Step Verification (if not already enabled)
+   - Go to "App passwords" under 2-Step Verification
+   - Select "Mail" and "Other (custom name)"
+   - Enter "Trino Beta Access" as the name
+   - Copy the 16-character password
+
+2. **Update `.env.local`**:
+   - Set `GMAIL_USER=your-gmail@gmail.com`
+   - Set `GMAIL_APP_PASSWORD=your-16-character-app-password`
+
+3. **Test the form** at http://localhost:3000
+
+The form will send professional HTML emails to `adiljamaal88@gmail.com` when beta access requests are submitted.
+
+**Template Variables**:
+- `{{from_name}}` - The person's name
+- `{{from_email}}` - The person's email  
+- `{{message}}` - Their message
+- `{{to_email}}` - Your email (shoukathmd@gmail.com)
+
+### Configuration
+Update `lib/emailjs-config.ts` with:
+- **Service ID**: From your EmailJS dashboard
+- **Template ID**: From your created template
+- **Public Key**: From your EmailJS account settings
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
